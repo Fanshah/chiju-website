@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHIJU · Bottled Matcha</title>
+<meta name="description" content="CHIJU bottled matcha latte & strawberry matcha latte. Order for pickup in the Bukit Bintang area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the CHIJU label itself — black, quiet, confident; the poster supplies the shout
+   IDEA: the page behaves like the bottle label: black field, fine white type, one rule line
+   PICTURE: the GRAB YOUR MATCHA poster, full-bleed, then real customer stories
+   COLOUR and TYPE: black ground, bone white, matcha green action, strawberry red accent; Montserrat wide-set like the logo, Archivo Black only for the shout
+   LAYOUT: poster → stories → menu → checkout in one calm column, sticky cart bar */
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--line:#2a2a2a;--ink:#eeebe4;--mute:#a3a09a;--matcha:#9cc63f;--matcha-d:#7fa62c;--straw:#e0303f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.wordmark{font-weight:400;letter-spacing:.42em;margin-right:-.42em}
+h2{font:600 clamp(28px,5vw,44px)/1.08 Montserrat,sans-serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.rule{width:56px;height:2px;background:var(--ink);margin:14px 0 22px;opacity:.85}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+header .wordmark{font-size:18px;text-decoration:none}
+.hd-right{display:flex;align-items:center;gap:6px}
+.ig{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}
+.ig:hover{color:var(--matcha)}
+.ig:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--matcha);color:#0b0b0b;font:600 16px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b0d95a}
+.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.small{min-height:40px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;background:#000}
+.hero .side{display:none}
+.hero picture img{width:100%;aspect-ratio:9/12.45;object-fit:cover;object-position:top}
+.hero .cta{position:absolute;left:0;right:0;bottom:max(20px,3vh);display:flex;justify-content:center}
+.hero .cta .btn{box-shadow:0 10px 30px rgba(0,0,0,.6);min-height:54px;padding:0 34px;font-size:17px}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px;padding:48px max(5vw,18px);max-width:1200px;margin:0 auto;background:none}
+  .hero picture img{max-height:none;border-radius:6px}
+  .hero .cta{position:static;display:block}
+  .hero picture img{aspect-ratio:auto;border-radius:6px}
+  .hero .side{display:block}
+  .hero .facts.side{display:flex}
+}
+.lead{font:600 clamp(36px,4vw,52px)/1.05 Montserrat,sans-serif;margin:0 0 18px;text-wrap:balance}
+.side p{color:var(--mute);max-width:42ch;margin:0 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* checker strip like the poster */
+.checker{height:28px;background:conic-gradient(var(--ink) 25%,var(--bg) 0 50%,var(--ink) 0 75%,var(--bg) 0) 0 0/28px 28px;opacity:.9}
+
+/* testimonials */
+.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.quotes::-webkit-scrollbar{display:none}
+.quotes.dragging{cursor:grabbing;scroll-snap-type:none}
+.quotes.dragging *{pointer-events:none}
+.quote{margin:0;flex:0 0 min(68vw,250px);scroll-snap-align:start;background:var(--ink);color:#111;border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.stars{display:flex;align-items:center;gap:2px;font-size:17px;line-height:1;margin-bottom:10px}
+.stars i{font-style:normal;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,#111 var(--f),#b3ad9f var(--f))}
+.stars b{font-size:13px;font-weight:600;letter-spacing:0;margin-left:8px;color:#111;vertical-align:2px}
+.quote p{margin:0 0 12px;font-size:15px;font-weight:500;line-height:1.4}
+.quote .who{font-size:13px;overflow-wrap:anywhere;font-weight:600;color:#111}
+.quote .src{display:block;font-size:12px;font-weight:400;color:#6b6b6b;margin-top:2px}
+.drag-hint{margin:2px 0 34px}
+.cap{display:inline-block;margin:0 0 24px;padding:8px 16px;border-radius:999px;border:1px solid var(--straw);color:#ff8a94;font-size:14px;font-weight:600}
+/* scroll reveal: slide up + fade, staggered */
+.js .rv{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+.gallery-head h3{margin:0;font-size:17px;font-weight:600}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gallery figure{flex:0 0 min(62vw,240px);margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gallery img{width:100%;aspect-ratio:9/15;object-fit:cover}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.item{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.item img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#000}
+.item h3{margin:0 0 4px;font-size:19px;font-weight:600;line-height:1.25}
+.item .desc{margin:0 0 12px;color:var(--mute);font-size:14px}
+.price{font-size:22px;font-weight:600;white-space:nowrap}
+.item.straw .price{color:#ff6b77}.item.matcha .price{color:var(--matcha)}
+.step{display:flex;align-items:center;gap:6px;margin-top:12px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.step button.add{width:auto;padding:0 18px;border-radius:999px;font:600 14px Montserrat,sans-serif;background:var(--ink);color:#0b0b0b}
+.step output{min-width:34px;text-align:center;font-size:18px;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* checkout */
+.form{max-width:560px}
+.field{margin-bottom:20px}
+label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input[type=text],input[type=tel],select{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Montserrat,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap}
+.chips input:checked+span{background:var(--matcha);border-color:var(--matcha);color:#0b0b0b;font-weight:600}
+.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.chips input:disabled+span{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.err{color:#ff8a8a;font-size:13px;margin:6px 0 0;min-height:0}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:8px 0 22px}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.summary .row span:last-child{white-space:nowrap}
+.summary .total{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-weight:600;font-size:18px}
+.empty{color:var(--mute);margin:0}
+.wa{width:100%;min-height:56px;font-size:17px}
+.paynote{font-size:13px;color:var(--mute);text-align:center;margin:12px 0 0}
+
+/* sticky cart */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(5vw,14px) calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.cartbar.show{transform:none;visibility:visible}
+.cartbar .t{font-size:14px;color:var(--mute)}.cartbar .t b{display:block;color:var(--ink);font-size:18px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 30px;text-align:center;color:var(--mute);font-size:14px}
+footer .wordmark{display:block;color:var(--ink);font-size:24px;margin-bottom:14px}
+.foot-brand{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,28px);margin-bottom:22px}
+.foot-brand .wordmark{margin-bottom:0}
+.foot-checker{height:20px;background-size:20px 20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cartbar{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#top" class="wordmark" aria-label="CHIJU home">CHIJU</a>
+  <div class="hd-right">
+    <a href="https://www.instagram.com/chiju.my/" class="ig" aria-label="CHIJU on Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="#menu" class="btn small">Order</a>
+  </div>
+</div></header>
+
+<section class="hero" id="top">
+  <picture>
+    <source media="(min-width:900px)" srcset="img/poster-45.jpg">
+    <img src="img/poster-916.jpg" alt="CHIJU Strawberry Matcha Latte and Matcha Latte bottles — Grab your matcha">
+  </picture>
+  <div>
+    <div class="side">
+      <p class="wordmark" style="font-size:20px;margin:0 0 18px">CHIJU</p>
+      <h1 class="lead">Bottled matcha,<br>brewed pekat.</h1>
+      <p>Matcha Latte and Strawberry Matcha Latte. Shake it, pour it over ice, done.</p>
+    </div>
+    <div class="cta"><a href="#menu" class="btn">Order now ↓</a></div>
+    <div class="side facts"><span><b>Wednesday, Saturday &amp; Sunday</b> 3PM–7PM</span><span><b>Pickup</b> Bukit Bintang area</span><span><b>15 bottles</b> a day only</span></div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<section class="band" id="reviews"><div class="wrap">
+  <h2 class="rv">What they say</h2>
+  <div class="rule rv"></div>
+  <div class="quotes drag rv" id="quotes" tabindex="0" aria-label="Customer reviews, drag or swipe sideways"></div>
+  <p class="hint drag-hint">← Drag or swipe for more →</p>
+  <div class="gallery-head">
+    <h3>Straight from their stories</h3>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Customer stories"></div>
+</div></section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<section class="band" id="menu"><div class="wrap">
+  <h2 class="rv">Menu</h2>
+  <div class="rule rv"></div>
+  <p class="cap rv">Limited to 15 bottles a day only · Pre-order now</p>
+  <div class="menu" id="menuList"></div>
+  <p class="note">Keep chilled. Shake well. Best consumed within 2 days. Add ice for less umami.</p>
+</div></section>
+
+<section class="band" id="checkout" style="padding-top:0"><div class="wrap">
+  <h2>Checkout</h2>
+  <div class="rule"></div>
+  <form class="form" id="form" novalidate>
+    <div class="summary" id="summary"></div>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" autocomplete="name" placeholder="Your name">
+      <p class="err" id="e-name"></p>
+    </div>
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
+      <p class="err" id="e-phone"></p>
+    </div>
+    <div class="field">
+      <span class="lbl">Collection</span>
+      <div class="chips">
+        <label><input type="radio" name="method" value="Self pickup" checked><span>Self pickup</span></label>
+        <label><input type="radio" name="method" value="Own courier (Grab / Lalamove)"><span>My own courier</span></label>
+      </div>
+      <p class="hint">Pickup around the Bukit Bintang area. Exact location will be shared on WhatsApp. Using a courier? Book your own Grab or Lalamove to collect.</p>
+    </div>
+    <div class="field">
+      <span class="lbl">Pickup date</span>
+      <div class="chips" id="dates"></div>
+      <p class="hint">Pre-order for the next 3 open days. We open every Wednesday, Saturday and Sunday. Limited to 15 bottles a day.</p>
+      <p class="err" id="e-date"></p>
+    </div>
+    <div class="field">
+      <span class="lbl">Pickup time</span>
+      <div class="chips" id="slots"></div>
+      <p class="err" id="e-slot"></p>
+    </div>
+
+    <a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Order via WhatsApp</a>
+    <p class="err" id="e-cart" style="text-align:center"></p>
+    <p class="paynote">WhatsApp opens with your order filled in. Just hit send. We'll reply with the payment QR and pickup location.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-brand">
+    <div class="checker foot-checker" aria-hidden="true"></div>
+    <span class="wordmark">CHIJU</span>
+    <div class="checker foot-checker" aria-hidden="true"></div>
+  </div>
+  <p>Bottled matcha · Bukit Bintang area<br>
+  <a href="https://www.instagram.com/chiju.my/">@chiju.my on Instagram</a></p>
+</div></footer>
+
+<div class="cartbar" id="cartbar" aria-live="polite">
+  <div class="t" id="cartText"></div>
+  <a href="#checkout" class="btn small" id="barBtn">Checkout →</a>
+</div>
+
+<script>
+{
+  const WA = '60192658806';
+  const ORDER_HOOK = ''; // later: URL of a small server that forwards orders to Telegram / Sheets
+  const ITEMS = [
+    {id:'matcha', name:'Matcha Latte', price:12.90, img:'img/p-matcha.jpg', desc:'Earthy, creamy, properly pekat.'},
+    {id:'straw',  name:'Strawberry Matcha Latte', price:14.90, img:'img/p-straw.jpg', desc:'Matcha over a sweet-tangy strawberry layer.'}
+  ];
+  const STORIES = [1,2,3,4,5,6,7,8,9];
+  const QUOTES = [ // order deliberately differs from the story screenshots below
+    {q:"Sumpah sedap gila and I'm not even kidding tau. Everything's perfectly perfect.", src:"Customer DM", score:10},
+    {q:"I could probably inhale this in one sitting. So sedapppp.", src:"Instagram story", score:10},
+    {q:"Bukan peminat matcha tapi dah boleh minum after this.", src:"Customer DM", score:9},
+    {q:"The strawberry and matcha was truly a match made in heaven.", who:"@aajiimm", src:"Instagram story", score:10},
+    {q:"Sedap dol strawberry matcha.", who:"@emirsyxh", src:"Customer DM", score:10},
+    {q:"Go get matcha drinks from @chiju.my. Loveee.", src:"Instagram story", score:10},
+    {q:"Auto hilang craving setahun.", who:"@naimkhariman", src:"Instagram story", score:9.5},
+    {q:"Sebagai fans matcha, this one approve. Tak ceroi, pekat pun niceee.", src:"Instagram story", score:11},
+    {q:"Sedappp, rasa matcha dia pekat.", who:"@aishah_isham", src:"Instagram story", score:9}
+  ];
+  const OPEN_DAYS = [3,6,0]; // Wed, Sat, Sun
+  const SLOTS = [15,16,17,18,19]; // 3PM … 7PM
+  const cart = {matcha:0, straw:0};
+  const $ = id => document.getElementById(id);
+  const rm = n => 'RM' + n.toFixed(2);
+  const slotLabel = h => (h > 12 ? h - 12 : h) + 'PM';
+
+  // review cards (drag / swipe sideways)
+  const qs = $('quotes');
+  const stars = sc => {
+    if (!sc) return '';
+    const v = Math.min(sc, 10) / 2; // out of 5
+    const icons = [0,1,2,3,4].map(i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, v - i)) * 100)}%">★</i>`).join('');
+    return `<div class="stars" aria-label="Rated ${sc} out of 10">${icons}<b>${sc}/10</b></div>`;
+  };
+  qs.innerHTML = QUOTES.map(r => `<figure class="quote"><div>${stars(r.score)}<p>“${r.q}”</p></div><figcaption class="who">${r.who || '@instagramuser'}<span class="src">${r.src}</span></figcaption></figure>`).join('');
+  let drag = null;
+  qs.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = {x:e.clientX, left:qs.scrollLeft, moved:false}; });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) { drag.moved = true; qs.classList.add('dragging'); }
+    qs.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => { if (drag) { drag = null; qs.classList.remove('dragging'); } });
+  qs.addEventListener('keydown', e => {
+    const w = qs.querySelector('.quote').offsetWidth + 14;
+    if (e.key === 'ArrowRight') qs.scrollBy({left:w, behavior:'smooth'});
+    if (e.key === 'ArrowLeft') qs.scrollBy({left:-w, behavior:'smooth'});
+  });
+
+  // stories gallery
+  $('gallery').innerHTML = STORIES.map(i =>
+    `<figure><img src="img/t${i}.jpg" alt="Customer review of CHIJU matcha" loading="lazy"></figure>`).join('');
+  const gal = $('gallery');
+  const slide = dir => gal.scrollBy({left: dir * (gal.querySelector('figure').offsetWidth + 12), behavior:'smooth'});
+  $('prev').onclick = () => slide(-1);
+  $('next').onclick = () => slide(1);
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') slide(-1); if (e.key === 'ArrowRight') slide(1); });
+
+  // menu
+  $('menuList').innerHTML = ITEMS.map(it => `
+    <article class="item ${it.id}">
+      <img src="${it.img}" alt="${it.name} bottle">
+      <div>
+        <h3>${it.name}</h3>
+        <p class="desc">${it.desc}</p>
+        <div class="price">${rm(it.price)}</div>
+        <div class="step" data-id="${it.id}"></div>
+      </div>
+    </article>`).join('');
+
+  function drawSteppers(){
+    document.querySelectorAll('.step').forEach(s => {
+      const q = cart[s.dataset.id];
+      s.innerHTML = q === 0
+        ? `<button type="button" class="add" data-act="1">+ Add</button>`
+        : `<button type="button" data-act="-1" aria-label="Remove one">−</button><output>${q}</output><button type="button" data-act="1" aria-label="Add one">+</button>`;
+    });
+  }
+  $('menuList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const id = b.closest('.step').dataset.id;
+    cart[id] = Math.max(0, Math.min(50, cart[id] + Number(b.dataset.act)));
+    update();
+  });
+
+  // dates: pre-order for the next 3 open days only
+  const dates = [];
+  for (let d = new Date(), n = 0; dates.length < 3 && n < 14; n++) {
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    if (!OPEN_DAYS.includes(day.getDay())) continue;
+    if (n === 0 && d.getHours() >= SLOTS[SLOTS.length - 1]) continue; // today already closed
+    dates.push(day);
+  }
+  const fmt = d => d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const short = d => d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'short'});
+  $('dates').innerHTML = dates.map((d, i) => `<label><input type="radio" name="date" value="${i}" ${i === 0 ? 'checked' : ''}><span>${d.toDateString() === new Date().toDateString() ? 'Today, ' : ''}${short(d)}</span></label>`).join('');
+  const dateIdx = () => (document.querySelector('input[name=date]:checked') || {}).value;
+
+  function drawSlots(){
+    const d = dates[dateIdx()], now = new Date();
+    const isToday = d && d.toDateString() === now.toDateString();
+    const prev = (document.querySelector('input[name=slot]:checked') || {}).value;
+    $('slots').innerHTML = SLOTS.map(h => {
+      const past = isToday && now.getHours() >= h;
+      return `<label><input type="radio" name="slot" value="${h}" ${past ? 'disabled' : ''} ${String(h) === prev && !past ? 'checked' : ''}><span>${slotLabel(h)}</span></label>`;
+    }).join('');
+  }
+  $('dates').addEventListener('change', () => { drawSlots(); buildLink(); });
+
+  function lines(){ return ITEMS.filter(it => cart[it.id] > 0).map(it => ({...it, q: cart[it.id], sub: cart[it.id] * it.price})); }
+  const total = () => lines().reduce((a, l) => a + l.sub, 0);
+  const count = () => lines().reduce((a, l) => a + l.q, 0);
+
+  function update(){
+    drawSteppers();
+    const ls = lines();
+    $('summary').innerHTML = ls.length
+      ? ls.map(l => `<div class="row"><span>${l.q}× ${l.name}</span><span>${rm(l.sub)}</span></div>`).join('') +
+        `<div class="row total"><span>Total</span><span>${rm(total())}</span></div>`
+      : `<p class="empty">Your cart is empty. Add a bottle from the menu above.</p>`;
+    $('cartText').innerHTML = `${count()} item${count() === 1 ? '' : 's'}<b>${rm(total())}</b>`;
+    $('cartbar').classList.toggle('show', count() > 0);
+    if (count() > 0) $('e-cart').textContent = '';
+    buildLink();
+  }
+
+  function order(){
+    const slot = document.querySelector('input[name=slot]:checked');
+    return {
+      name: $('name').value.trim(),
+      phone: $('phone').value.trim(),
+      method: document.querySelector('input[name=method]:checked').value,
+      date: dates[dateIdx()] ? fmt(dates[dateIdx()]) : '',
+      time: slot ? slotLabel(Number(slot.value)) : '',
+      items: lines(), total: total()
+    };
+  }
+  function message(o){
+    return [
+      `*== LET'S BREW ==*`, ``,
+      `Name: ${o.name}`,
+      `Phone: ${o.phone}`, ``,
+      `Order:`,
+      ...o.items.map(l => `• ${l.q}x ${l.name} – ${rm(l.sub)}`),
+      `Total: ${rm(o.total)}`, ``,
+      `Collection: ${o.method}`,
+      `Date: ${o.date}`,
+      `Time: ${o.time}`
+    ].join('\n');
+  }
+  const isComplete = o => o.items.length && o.name.length >= 2 && /^[+0-9][0-9\s-]{8,14}$/.test(o.phone) && o.date && o.time;
+  function buildLink(){
+    const o = order();
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(message(o))}`;
+    $('send').href = url;
+    // sticky Checkout button: straight to WhatsApp once the form is complete, otherwise to the form
+    const bar = $('barBtn');
+    if (isComplete(o)) { bar.href = url; bar.target = '_blank'; bar.rel = 'noopener'; }
+    else { bar.href = '#checkout'; bar.removeAttribute('target'); }
+  }
+
+  function validate(o){
+    let ok = true;
+    const set = (id, msg) => { $(id).textContent = msg; if (msg) ok = false; };
+    set('e-cart', o.items.length ? '' : 'Add at least one bottle first.');
+    set('e-name', o.name.length >= 2 ? '' : 'Please enter your name.');
+    set('e-phone', /^[+0-9][0-9\s-]{8,14}$/.test(o.phone) ? '' : 'Please enter a valid phone number.');
+    set('e-date', o.date ? '' : 'Please choose a pickup date.');
+    set('e-slot', o.time ? '' : 'Please choose a pickup time.');
+    return ok;
+  }
+  $('send').addEventListener('click', e => {
+    const o = order();
+    if (!validate(o)) {
+      e.preventDefault();
+      const first = document.querySelector('.err:not(:empty)');
+      if (first) first.scrollIntoView({block:'center', behavior:'smooth'});
+      return;
+    }
+    buildLink();
+    if (ORDER_HOOK) { try { navigator.sendBeacon(ORDER_HOOK, JSON.stringify({...o, items: o.items.map(l => ({name:l.name, q:l.q}))})); } catch (_) {} }
+  });
+  $('barBtn').addEventListener('click', () => {
+    const o = order();
+    if (isComplete(o) && ORDER_HOOK) { try { navigator.sendBeacon(ORDER_HOOK, JSON.stringify({...o, items: o.items.map(l => ({name:l.name, q:l.q}))})); } catch (_) {} }
+  });
+  $('form').addEventListener('input', buildLink);
+  $('form').addEventListener('change', buildLink);
+  $('form').addEventListener('submit', e => e.preventDefault());
+
+  drawSlots();
+  update();
+
+  // scroll reveal: sections and cards slide up and fade in, staggered
+  document.querySelectorAll('.item, .gallery-head, .summary, .field, .wa, #menu .note, footer .wrap').forEach(el => el.classList.add('rv'));
+  document.querySelectorAll('.menu .item').forEach((el, i) => el.style.setProperty('--i', i));
+  document.querySelectorAll('.form .field').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 4)));
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); }
+    }), {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(el => revealObs.observe(el));
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+}
+</script>
+</body>
+</html>
